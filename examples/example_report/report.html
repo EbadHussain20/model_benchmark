@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Benchmark Report - gpt2</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #161a24; --border: #262b3a; --text: #e6e8ef;
+    --muted: #9aa2b1; --accent: #6ea8fe; --good: #4ade80; --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0; padding: 40px; line-height: 1.5;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
+  .score-badge {
+    display: inline-block; padding: 12px 24px; border-radius: 12px;
+    background: linear-gradient(135deg, #1e3a5f, #14532d); font-size: 32px;
+    font-weight: 700; margin-bottom: 24px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 6px; }
+  section { margin-bottom: 32px; }
+  h2 { font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  ul.recs { padding-left: 20px; }
+  ul.recs li { margin-bottom: 8px; color: var(--text); }
+  .errors { color: var(--warn); }
+  code { background: #1c2130; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>gpt2</h1>
+  <div class="subtitle">text-generation &middot; cuda &middot; fp16 &middot; none &middot; generated 2026-07-27T07:46:53.547313+00:00</div>
+
+  <div class="score-badge">Performance Score: 78.5 / 100</div>
+
+  <div class="grid">
+    <div class="card"><div class="label">Cold Start</div><div class="value">1200.0 ms</div></div>
+    <div class="card"><div class="label">Warm Start</div><div class="value">98.0 ms</div></div>
+    <div class="card"><div class="label">Mean E2E Latency</div><div class="value">100.0 ms</div></div>
+    <div class="card"><div class="label">P95 Latency</div><div class="value">108.8 ms</div></div>
+    <div class="card"><div class="label">Peak RAM</div><div class="value">1500 MB</div></div>
+    <div class="card"><div class="label">Peak VRAM</div><div class="value">2000 MB</div></div>
+  </div>
+
+  <section>
+    <h2>Latency Distribution</h2>
+    <table>
+      <tr><th>Mean</th><th>Median</th><th>Min</th><th>Max</th><th>Std Dev</th><th>P95</th><th>P99</th></tr>
+      <tr><td>100.00 ms</td><td>100.00 ms</td><td>90.00 ms</td>
+      <td>110.00 ms</td><td>7.18 ms</td><td>108.75 ms</td><td>109.75 ms</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Batch Performance</h2>
+    <table>
+      <tr><th>Batch Size</th><th>Mean Latency</th><th>Throughput (req/s)</th><th>Tokens/sec</th><th>Errors</th></tr>
+      <tr><td>1</td><td>100.00 ms</td><td>9.80</td><td>45.20</td><td>0</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Hardware</h2>
+    <table>
+      <tr><th>Component</th><th>Details</th></tr>
+      <tr><td>CPU</td><td>Test CPU (8 cores / 16 threads)</td></tr>
+      <tr><td>RAM</td><td>32.0 GB total</td></tr>
+      <tr><td>GPU</td><td>Test GPU &middot; 8000 MB VRAM &middot; CUDA 12.1</td></tr>
+      <tr><td>OS</td><td>Linux 6.0.0</td></tr>
+      <tr><td>Software</td><td>Python 3.11.0 &middot; Torch 2.3.0 &middot; Transformers 4.41.0</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Recommendations</h2>
+    <ul class="recs"><li>No major bottlenecks detected.</li></ul>
+  </section>
+
+  
+</div>
+</body>
+</html>

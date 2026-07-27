@@ -1,0 +1,48 @@
+# Example benchmark configuration for the HF Model Benchmark Framework.
+# Any of these can be overridden from the command line, e.g.:
+#   python -m benchmark.main --config config/example_config.yaml --iterations 10
+
+model_id: gpt2
+task: auto              # auto | text-generation | feature-extraction | ...
+revision: null
+
+device: auto             # auto | cpu | cuda | mps
+dtype: auto               # fp32 | fp16 | bf16 | auto
+quantization: none        # none | int8 | int4 | gptq | awq | gguf
+
+iterations: 30
+warmup: 5
+seed: 42
+
+prompts:
+  - "Explain the theory of relativity in simple terms."
+  - "Write a short poem about the ocean."
+  - "What are the main causes of climate change?"
+  - "Summarize the plot of Romeo and Juliet in two sentences."
+
+batch_sizes: [1, 2, 4]
+max_new_tokens: 64
+
+request_counts: [1, 10, 100]
+concurrency: 1
+
+use_inference_mode: true
+use_torch_compile: false
+use_flash_attention: false
+use_better_transformer: false
+use_amp: false
+
+output_dir: ./benchmark_results
+export_csv: true
+export_json: true
+export_markdown: true
+export_html: true
+export_charts: true
+console_table: true
+
+log_level: INFO
+log_file: ./benchmark_results/benchmark.log
+
+trust_remote_code: false
+hf_token: null
+force_redownload: false

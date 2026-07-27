@@ -1,0 +1,28 @@
+# Core
+torch>=2.1.0
+transformers>=4.40.0
+accelerate>=0.30.0
+huggingface_hub>=0.23.0
+tokenizers>=0.19.0
+
+# Quantization (optional but recommended)
+bitsandbytes>=0.43.0
+
+# System / hardware metrics
+psutil>=5.9.0
+nvidia-ml-py>=12.535.0  # provides the `pynvml` module
+
+# Config
+PyYAML>=6.0
+
+# Reporting / visualization
+matplotlib>=3.8.0
+
+# Testing
+pytest>=8.0.0
+pytest-mock>=3.14.0
+
+# Code quality (dev)
+black>=24.0.0
+ruff>=0.4.0
+mypy>=1.10.0
